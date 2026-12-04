@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#d6ecff" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="A magical birthday surprise made with love for Sidra 💗" />
+  <title>A Surprise for Sidra 💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="birthday.css" />
+</head>
+<body>
+  <noscript><p style="padding:24px;text-align:center;font-family:sans-serif">Please turn on JavaScript to open your surprise 💗</p></noscript>
+
+  <!-- floating hearts, stars, flowers, balloons & teddies (filled by script.js) -->
+  <div id="bgLayer" class="bg-layer" aria-hidden="true"></div>
+
+  <main id="app">
+
+    <!-- ============ PAGE 1 : PASSWORD ============ -->
+    <section class="page active" id="page1" aria-labelledby="t1">
+      <div class="card">
+        <h1 class="title" id="t1">Someone Special Has a Surprise For You!</h1>
+
+        <div class="bear" data-bear="heart"></div>
+
+        <form id="pwForm" class="pw-form" autocomplete="off" novalidate>
+          <label class="sr-only" for="pwInput">Secret password</label>
+          <input id="pwInput" type="password" inputmode="numeric" enterkeyhint="go"
+                 placeholder="Enter secret password 🔐" autocomplete="off" />
+          <button class="btn" id="pwBtn" type="submit">Unlock 💌</button>
+        </form>
+
+        <p id="pwError" class="msg error" role="alert" aria-live="assertive"></p>
+        <p class="hint">Hint: Your secret password is from 1 to 6 😉</p>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 2 : BESTIE QUESTION ============ -->
+    <section class="page" id="page2" aria-labelledby="t2">
+      <div class="card">
+        <h2 class="title" id="t2">Sidra, Do You Love Your Bestie?</h2>
+
+        <div class="bear" data-bear="up"></div>
+
+        <div class="q-btns" id="qBtns">
+          <button class="btn btn-yes" id="yesBtn" type="button">YES 💗</button>
+          <button class="btn btn-no" id="noBtn" type="button">NO 🙈</button>
+        </div>
+
+        <p class="msg funny" id="noMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 3 : FRIENDSHIP QUIZ ============ -->
+    <section class="page" id="page3" aria-labelledby="t3">
+      <div class="card">
+        <h2 class="title" id="t3">Friendship Quiz 🧸</h2>
+
+        <div class="bear small" data-bear="heart"></div>
+
+        <div id="quizBox">
+          <div class="progress" id="quizProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+            <span id="quizBar"></span>
+          </div>
+          <p class="count" id="quizCount">Question 1 of 5</p>
+          <h3 class="question" id="quizQuestion"></h3>
+          <div class="options" id="quizOptions"></div>
+          <p class="msg soft" id="quizFeedback" aria-live="polite"></p>
+          <button class="btn" id="quizNext" type="button" disabled>Next 💗</button>
+        </div>
+
+        <div id="quizResult" class="result" hidden>
+          <div class="trophy">🏆</div>
+          <h3 class="title small">YAYYY! You are officially the best bestie ever!</h3>
+          <p class="blessing">Every single answer was perfect, just like you! 💖</p>
+          <button class="btn" id="quizContinue" type="button">Play a Game 🎮</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 4 : MINI GAME ============ -->
+    <section class="page" id="page4" aria-labelledby="t4">
+      <div class="card wide">
+        <h2 class="title" id="t4">Catch the Hearts! 🎮</h2>
+
+        <div class="hud">
+          <div class="pill">Score: <b id="score">0</b> 💗</div>
+          <div class="pill" id="timerPill">Time: <b id="timer">30</b>s ⏱️</div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+          <div class="game-bear" id="gameBear" data-bear="up"></div>
+
+          <div class="overlay" id="gameOverlay">
+            <div class="overlay-inner">
+              <p class="overlay-title" id="overlayTitle">Ready, Sidra?</p>
+              <p class="overlay-text" id="overlayText">Slide your finger (or move the mouse) to move the teddy and catch the falling hearts. You have 30 seconds!</p>
+              <button class="btn" id="startBtn" type="button">Start 🎮</button>
+              <button class="btn" id="playAgainBtn" type="button" hidden>Play Again 🔁</button>
+              <button class="btn btn-blue" id="gameNext" type="button" hidden>Continue to my letter 💌</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="hint">Tip: golden stars 🌟 give you 3 points!</p>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 5 : BIRTHDAY LETTER ============ -->
+    <section class="page" id="page5" aria-labelledby="t5">
+      <div class="card letter-card">
+        <h2 class="title" id="t5">A Special Letter for Sidra</h2>
+
+        <div class="cake-scene">
+          <span class="deco" aria-hidden="true">🎈</span>
+          <span class="deco d2" aria-hidden="true">🌸</span>
+          <div class="bear" data-bear="cake"></div>
+          <span class="deco d3" aria-hidden="true">🌷</span>
+          <span class="deco d4" aria-hidden="true">🎈</span>
+        </div>
+        <div class="flowers" aria-hidden="true">🌸 🌷 🌼 🌺 🌸</div>
+
+        <div class="paper">
+          <p class="letter" id="letter"><span id="typed"></span><span class="caret" id="caret"></span><span class="rest" id="rest"></span></p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-blue" id="skipBtn" type="button">Show full letter ⏩</button>
+          <button class="btn" id="letterNext" type="button" disabled>One last surprise 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 6 : FINAL SURPRISE ============ -->
+    <section class="page" id="page6" aria-labelledby="finalTitle">
+      <div class="card gift-card">
+        <h2 class="title" id="finalTitle">Sidra, One Last Surprise!</h2>
+
+        <div class="gift-stage" id="giftStage">
+          <div class="bear" data-bear="up"></div>
+
+          <div class="gift-wrap" id="giftWrap">
+            <svg class="gift" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pretty gift box">
+              <ellipse cx="110" cy="198" rx="84" ry="8" fill="#b9a4f5" opacity=".28"/>
+              <circle class="gift-glow" cx="110" cy="105" r="78" fill="#fff4b3" opacity="0"/>
+              <!-- box -->
+              <rect x="30" y="102" width="160" height="92" rx="12" fill="#ffb3d1"/>
+              <rect x="98" y="102" width="24" height="92" fill="#c9b6ff"/>
+              <g fill="#fff" opacity=".6">
+                <circle cx="52" cy="128" r="5"/><circle cx="72" cy="160" r="5"/><circle cx="55" cy="180" r="4"/>
+                <circle cx="150" cy="130" r="5"/><circle cx="168" cy="162" r="5"/><circle cx="148" cy="182" r="4"/>
+              </g>
+              <!-- lid + bow -->
+              <g class="gift-lid">
+                <rect x="20" y="72" width="180" height="36" rx="12" fill="#ff9ec4"/>
+                <rect x="98" y="72" width="24" height="36" fill="#b39cf5"/>
+                <path d="M110 70 C74 16 34 44 72 66 Z" fill="#c9b6ff"/>
+                <path d="M110 70 C146 16 186 44 148 66 Z" fill="#c9b6ff"/>
+                <path d="M110 70 C88 40 62 48 80 64 Z" fill="#e5dcff" opacity=".7"/>
+                <path d="M110 70 C132 40 158 48 140 64 Z" fill="#e5dcff" opacity=".7"/>
+                <circle cx="110" cy="70" r="10" fill="#b39cf5"/>
+                <circle cx="106" cy="66" r="3" fill="#fff" opacity=".7"/>
+              </g>
+            </svg>
+            <span class="sp s1" aria-hidden="true">✨</span>
+            <span class="sp s2" aria-hidden="true">⭐</span>
+            <span class="sp s3" aria-hidden="true">✨</span>
+            <span class="sp s4" aria-hidden="true">💗</span>
+          </div>
+        </div>
+
+        <button class="btn btn-big" id="openGift" type="button">OPEN YOUR GIFT 🎁</button>
+
+        <div class="reveal" id="reveal" hidden>
+          <div class="bear" data-bear="heart"></div>
+          <h2 class="title big">HAPPY BELATED BIRTHDAY, MY SIDRA! 🎂💗</h2>
+          <p class="blessing">You are one of the sweetest blessings in my life. Keep smiling forever!</p>
+          <button class="btn btn-big" id="hugBtn" type="button">SEND ME A HUG 🤗</button>
+          <p class="hug-msg" id="hugMsg" hidden>BIGGEST TEDDY BEAR HUG FOR YOUUU! 🧸💗</p>
+          <button class="btn btn-ghost" id="restartBtn" type="button" hidden>Start over 🔁</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- effects layers -->
+  <div id="fx" class="fx" aria-hidden="true"></div>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script src="birthday.js"></script>
+</body>
+</html>
